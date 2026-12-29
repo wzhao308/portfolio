@@ -1,5 +1,7 @@
 # Wesley Zhao | Portfolio
 
+**Live site: [wesley-zhao.netlify.app](https://wesley-zhao.netlify.app)**
+
 My personal portfolio: an animated pixel-art racetrack that runs live behind the page. Each project and job has its own car, day turns to night as you scroll, and clicking around is encouraged.
 
 ## Run it locally
