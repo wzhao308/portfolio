@@ -5,6 +5,12 @@
 <title>Wesley Zhao | Portfolio</title>
 <meta name="description" content="Computer Engineering student at UIUC building full-stack and applied AI products, including ManaPeer, Prioriton, and PickILL.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://wesley-zhao.netlify.app/">
+<meta property="og:image" content="https://wesley-zhao.netlify.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Pixel-art racetrack with the name Wesley Zhao painted on the grass">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Wesley Zhao | Portfolio">
 <meta property="og:description" content="Computer Engineering student at UIUC building full-stack and applied AI products, including ManaPeer, Prioriton, and PickILL.">
 <meta name="theme-color" content="#72bb4a">
@@ -70,6 +76,25 @@ main .p,main .p *{pointer-events:auto}
  .wp{padding-top:min(56svh,560px);display:block}.p{width:auto;zoom:1;margin:0 7px 9vh}.p::after{right:auto;left:62%;top:-42px;rotate:-90deg}#top{display:flex;padding-top:0}}
 </style>
 <header><nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="pdf" href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume, PDF, opens in a new tab">Resume<svg viewBox="0 0 7 7" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M1 0h6v6H5V3H4v1H3v1H2v1H1v1H0V5h1V4h1V3h1V2H1z"/></svg></a></nav><button class="pale" id="pause" aria-pressed="false">Pause</button></header>
+
+<style>
+/* the scroll bar: a small road with a stop for each section and a car to drag */
+@media(min-width:900px){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
+#rail{position:fixed;z-index:4;right:16px;top:100px;bottom:34px;width:38px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(#dc2a40 0 11px,#fffdf0 11px 22px) left/6px 100% no-repeat,repeating-linear-gradient(#dc2a40 0 11px,#fffdf0 11px 22px) right/6px 100% no-repeat,repeating-linear-gradient(#fffdf0 0 10px,#0000 10px 22px) center/4px 100% no-repeat,#5c636b;box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink),-5px 0 0 var(--ink),5px 0 0 var(--ink)}
+#rail ol{position:absolute;inset:30px 0;margin:0;padding:0;list-style:none}#rail li{position:absolute;left:0;right:0;height:0}
+#rail #trail{left:16px;right:auto;width:6px;top:-30px;height:0;background:#ffd23f}
+#rail li button{position:absolute;left:0;top:-17px;width:38px;height:34px;min-height:0;padding:0;margin:0;background:none;box-shadow:none}
+#rail li button::before{content:"";width:12px;height:12px;background:#fff6d0;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}#rail li button:hover::before{background:#ffd23f}
+#rail span{position:absolute;right:calc(100% + 20px);top:50%;translate:0 -50%;padding:7px 12px 9px;white-space:nowrap;font:26px/1 var(--px);color:var(--ink);background:var(--white);box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink);visibility:hidden}
+#rail li button:hover span,#rail li button:focus-visible span,#rail .near span{visibility:visible}#rail.drag li:not(.near) span{visibility:hidden!important}
+#rail #kart{left:-2px;right:auto;width:42px;height:61px;margin-top:-30px;cursor:grab;filter:drop-shadow(0 4px 0 #1c101866)}#kart svg{display:block;width:100%;height:100%;transition:rotate .2s steps(4)}#kart.up svg{rotate:.5turn}#rail.drag,#rail.drag *{cursor:grabbing}
+#cue{position:fixed;z-index:4;right:82px;top:106px;margin:0;gap:12px;background:#ffd23f;color:var(--ink);font-size:34px;padding:8px 16px 13px;--e:6px}#cue svg{width:22px;height:22px}#cue[hidden]{display:none}
+#cue{animation:bob 1s steps(6) infinite alternate}#rail.idle #kart{animation:bob 1s steps(6) infinite alternate}@keyframes bob{to{transform:translateY(14px)}}
+#fun{--railgap:84px}
+@media(max-width:899px){#rail{display:none}#cue{right:18px;top:auto;bottom:calc(100svh - 160px);font-size:28px}#fun{--railgap:20px}}
+</style>
+<nav id="rail" class="idle" aria-label="Scroll to a section"><ol><li id="trail" aria-hidden="true"></li></ol></nav>
+<button id="cue">SCROLL<svg viewBox="0 0 9 9" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h3v4h3v1H8v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5H0V4h3z"/></svg></button>
 
 <main>
 <section class="wp" id="top" data-v="eagle"><div class="p">
@@ -194,7 +219,7 @@ dl{margin:20px 0 22px;border-top:4px dashed currentColor}dl div{display:grid;gri
 </main>
 <div id="toast" role="status"></div>
 <style>
-#fun{position:fixed;z-index:7;right:max(3vw,20px);bottom:26px;width:min(440px,44vw);background:var(--white);padding:18px 22px 22px;--e:7px;box-shadow:0 calc(-1*var(--e)) 0 var(--ink),0 var(--e) 0 var(--ink),calc(-1*var(--e)) 0 0 var(--ink),var(--e) 0 0 var(--ink),inset 0 -7px 0 #d9c98a;animation:pop .22s steps(5)}
+#fun{position:fixed;z-index:7;right:max(3vw,var(--railgap));bottom:26px;width:min(440px,44vw);background:var(--white);padding:18px 22px 22px;--e:7px;box-shadow:0 calc(-1*var(--e)) 0 var(--ink),0 var(--e) 0 var(--ink),calc(-1*var(--e)) 0 0 var(--ink),var(--e) 0 0 var(--ink),inset 0 -7px 0 #d9c98a;animation:pop .22s steps(5)}
 #fun:focus{outline:0!important}@keyframes pop{from{transform:translateY(40px) scale(.8);opacity:0}}
 #fun h2{font-size:40px;margin-bottom:12px}
 #fun ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
@@ -248,6 +273,30 @@ document.querySelectorAll('#contact .btn').forEach(a=>a.addEventListener('click'
   e.preventDefault();acc+=d;if(Math.abs(acc)>=40){hop(Math.sign(d));acc=0;spent=true;until=now+800}},{passive:false});
  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const d=e.key==='ArrowDown'||e.key==='PageDown'||(e.key===' '&&!e.shiftKey)?1:e.key==='ArrowUp'||e.key==='PageUp'||(e.key===' '&&e.shiftKey)?-1:0;
   if(!d||(e.key===' '&&e.target.closest?.('button,a')))return;if(inside(d))return;e.preventDefault();const now=performance.now();if(now<until)return;until=now+500;hop(d)})}
+
+/* ---------- the road on the right: shows where you are, click a stop or drag the car to move ---------- */
+{const secs=[...document.querySelectorAll('.wp')],NAME={top:'Start',about:'About Me',education:'Education',manapeer:'ManaPeer',prioriton:'Prioriton',pickill:'PickILL',outamation:'Outamation',vision:'Project: VISION',contact:'Contact Me'},
+  root=document.documentElement,rail=$('rail'),list=rail.querySelector('ol'),n=secs.length-1;
+ list.insertAdjacentHTML('beforeend',secs.map((s,i)=>`<li class="stop" style="top:${i/n*100}%"><button aria-label="Go to ${NAME[s.id]||s.id}"><span aria-hidden="true">${NAME[s.id]||s.id}</span></button></li>`).join('')+`<li id="kart" aria-hidden="true"><svg viewBox="0 0 13 19" shape-rendering="crispEdges"><path fill="#1c1018" d="M3 0h7v1h1v2h2v5h-2v3h2v5h-2v2h-1v1H3v-1H2v-2H0v-5h2V8H0V3h2V1h1z"/><path fill="#dc2a40" d="M3 1h7v17H3z"/><path fill="#ff5a5a" d="M4 6h5v4H4z"/><path fill="#22304a" d="M4 4h5v2H4zM4 10h5v3H4z"/><path fill="#fff6d0" d="M6 1h1v3H6zM6 6h1v4H6zM6 13h1v5H6z"/><path fill="#ffd23f" d="M3 16h2v2H3zM8 16h2v2H8z"/></svg></li>`);
+ const stops=[...list.querySelectorAll('.stop')],kart=$('kart'),
+  tops=()=>{const m=root.scrollHeight-innerHeight;return secs.map(s=>Math.min(m,s.getBoundingClientRect().top+scrollY))},
+  go=i=>scrollTo({top:Math.round(tops()[i]),behavior:calm?'auto':'smooth'});
+ let was=scrollY,drag=null,timer=0;
+ const draw=()=>{const t=tops();let i=0;while(i<n-1&&scrollY>=t[i+1])i++;const p=Math.max(0,Math.min(n,i+(scrollY-t[i])/Math.max(1,t[i+1]-t[i]))),near=Math.round(p);
+  kart.style.top=p/n*100+'%';$('trail').style.height=`calc(${p/n*100}% + 30px)`;if(Math.abs(scrollY-was)>1)kart.classList.toggle('up',scrollY<was);was=scrollY;
+  stops.forEach((s,k)=>{s.classList.toggle('near',!!drag?.on&&k===near);k===near?s.firstChild.setAttribute('aria-current','true'):s.firstChild.removeAttribute('aria-current')});
+  const start=scrollY<innerHeight*.3;rail.classList.toggle('idle',start&&!drag);$('cue').hidden=!start;return near};
+ stops.forEach((s,i)=>s.firstChild.onclick=()=>go(i));$('cue').onclick=()=>go(1);
+ const at=y=>{const b=list.getBoundingClientRect();return Math.max(0,Math.min(n,(y-b.top)/b.height*n))};
+ rail.addEventListener('pointerdown',e=>{if(e.button)return;drag={y:e.clientY,on:false,id:e.pointerId}});
+ addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id||(!drag.on&&Math.abs(e.clientY-drag.y)<5))return;
+  if(!drag.on){drag.on=true;clearTimeout(timer);rail.setPointerCapture(e.pointerId);rail.classList.add('drag');root.style.scrollSnapType='none';root.style.scrollBehavior='auto'}
+  const p=at(e.clientY),i=Math.min(n-1,Math.floor(p)),t=tops();scrollTo(0,t[i]+(t[i+1]-t[i])*(p-i));draw()});
+ const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+  if(d.on){rail.classList.remove('drag');root.style.scrollBehavior='';go(draw());timer=setTimeout(()=>root.style.scrollSnapType='',900)}
+  else if(e.type==='pointerup'&&!e.target.closest('button'))go(Math.round(at(e.clientY)))};
+ addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+ addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw()}
 
 /* ---------- 3D ---------- */
 const world=()=>{
@@ -609,7 +658,7 @@ cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')cv.style.cursor
 /* one quiet hint at a time, riding on a car that is in clear view */
 const spot=c=>{tmp.copy(c.g.position);tmp.y+=c.top||(c.i===undefined?2.3:2.75);tmp.project(cam);return[(tmp.x+1)/2*W,(1-tmp.y)/2*H,tmp.z]};
 const hint=dt=>{const wp=wps[Math.round(prog*(wps.length-1))],box=wp.querySelector('.p').getBoundingClientRect(),
-  ok=c=>{const[x,y,z]=spot(c);return z<1&&x>46&&x<W-46&&y>76&&y<H-30&&!(x>box.left-46&&x<box.right+46&&y>box.top-30&&y<box.bottom+10)};
+  ok=c=>{const[x,y,z]=spot(c);return z<1&&x>46&&x<W-(wide?130:46)&&y>76&&y<H-30&&!(x>box.left-46&&x<box.right+46&&y>box.top-30&&y<box.bottom+10)};
  rest-=dt;held+=dt;const own=parked[+wp.dataset.v];
  if(wp.id!=='about')closeFun();if(tagged&&((wp.id==='about')!==(tagged===pilot)||!$('fun').hidden||!ok(tagged)||tagged.fx==='crash'||(own?tagged!==own||own.st!=='park':tagged.i!==undefined||(held>9&&tagged!==pilot)))){tagged=null;rest=Math.max(rest,.6)}
  if(!tagged&&rest<=0){const b=(wp.id==='about'?($('fun').hidden?[pilot]:[]):own?(own.st==='park'?[own]:[]):race.filter(c=>!c.fx)).filter(ok);if(b.length){tagged=b[Math.floor(Math.random()*b.length)];held=0}}
